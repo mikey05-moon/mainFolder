@@ -19,8 +19,10 @@ body {
 
 .screen {
   min-height: 100vh;
-  display: grid; gap: 1rem;
-  place-content: center; justify-items: center;
+  display: grid; 
+  gap: 1rem;
+  place-content: center; 
+  justify-items: center;
 }
 .logo { 
   font-size: 3rem; 
@@ -74,9 +76,10 @@ input {
 a { 
   color: var(--text); 
 }
-.themeToggle {
+#themeToggle {
   position: fixed;
   top: 1rem;
-  left: 1rem;
+  right: 1rem;
+  left: auto;
   z-index: 10;
 }
