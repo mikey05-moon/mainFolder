@@ -1,3 +1,18 @@
+const root = document.documentElement;
+const toggle = document.querySelector("#themeToggle");
+
+const setTheme = (name) => {
+  root.dataset.theme = name;
+  if (toggle) toggle.textContent = name === "dark" ? "Light" : "Dark";
+  localStorage.setItem("theme", name);
+};
+const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+setTheme(localStorage.getItem("theme") ?? (systemDark ? "dark" : "light"));
+
+toggle?.addEventListener("click", () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+});
+
 const screens = document.querySelectorAll(".screen");
 
 const show = (id) => {
@@ -19,7 +34,6 @@ const getUsers = () => {
 
 const hello = document.querySelector("#welcomeText");
 
-// Show Log in / Register when logged out, Welcome / Log out when logged in
 const updateNav = () => {
   const email = localStorage.getItem("session");
   const user = getUsers().find((u) => u.email === email);
@@ -32,8 +46,7 @@ const updateNav = () => {
   hello.textContent = user ? `Welcome, ${user.name}!` : "";
 };
 updateNav();
-
-// Splash first, then the Campus Notices page
+ 
 setTimeout(() => show("home"), 2000);
 
 document.addEventListener("click", (e) => {
@@ -49,8 +62,7 @@ document.addEventListener("click", (e) => {
     show("home");
   }
 });
-
-// ---------- Register ----------
+ 
 const regForm = document.querySelector("#regForm");
 const regMsg = document.querySelector("#regMsg");
 
@@ -79,8 +91,7 @@ regForm.addEventListener("submit", (e) => {
     regMsg.textContent = error.message;
   }
 });
-
-// ---------- Log in ----------
+ 
 const logForm = document.querySelector("#logForm");
 const logMsg = document.querySelector("#logMsg");
 
@@ -99,21 +110,29 @@ logForm.addEventListener("submit", (e) => {
     logMsg.textContent = "Wrong email or password";
   }
 });
-
-// ---------- Post a notice ----------
+ 
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".see-more");
+  if (!btn) return;
+  const more = btn.previousElementSibling;  
+  const opening = more.hidden;
+  more.hidden = !opening;
+  btn.textContent = opening ? "See less" : "See more";
+  btn.setAttribute("aria-expanded", String(opening));
+});
+ 
 const noticeForm = document.querySelector("#noticeForm");
 const noticeGrid = document.querySelector("#noticeGrid");
 
-noticeForm.addEventListener("submit", (e) => {
-  e.preventDefault(); // without this the page reloads and the splash replays
+noticeForm?.addEventListener("submit", (e) => {
+  e.preventDefault();  
   const f = noticeForm.elements;
 
   const date = f.date.value ? new Date(`${f.date.value}T00:00`) : new Date();
   const dateText = date.toLocaleDateString("en-GB", {
     day: "numeric", month: "long", year: "numeric",
   });
-
-  // Build with textContent (not innerHTML) so typed text can't inject HTML
+ 
   const article = document.createElement("article");
   article.className = "notice";
 
@@ -134,25 +153,8 @@ noticeForm.addEventListener("submit", (e) => {
   body.textContent = f.message.value.trim();
 
   article.append(h2, meta, body);
-  noticeGrid.prepend(article);
+  noticeGrid?.prepend(article);
 
   noticeForm.reset();
   document.querySelector("#notices").scrollIntoView({ behavior: "smooth" });
 });
-
-// ---------- Theme ----------
-const root = document.documentElement;
-const toggle = document.querySelector("#themeToggle");
-
-const setTheme = (name) => {
-  root.dataset.theme = name;
-  toggle.textContent = name === "dark" ? "Light" : "Dark";
-  localStorage.setItem("theme", name);
-};
-const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
-setTheme(localStorage.getItem("theme") ?? (systemDark ? "dark" : "light"));
-
-toggle.onclick = () => {
-  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-};
-
