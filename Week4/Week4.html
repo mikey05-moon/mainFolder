@@ -14,7 +14,7 @@
     <!-- 1. Splash -->
     <section id="splash" class="screen">
         <img src="sto.png" alt="Sto. Tomas National High School" class="logo">
-        <h1 class="logo">Sto. Tomas National High School</h1>
+        <h1 class="splash-title">Sto. Tomas National High School</h1>
         <div class="loader"></div>
     </section>
 
@@ -24,22 +24,28 @@
             <img src="sto.png" alt="Sto. Tomas National High School" class="logo">
             <h1>Sto. Tomas National High School</h1>
 
-            <nav aria-label="Main">
+            <nav aria-label="Account" class="account-nav">
                 <ul>
-                    <li><a href="#notices">Notices</a></li>
-                    <li><a href="#deadlines">Deadlines</a></li>
-                    <li><a href="#submit">Post a notice</a></li>
+                    <li><input type="search" placeholder="Search.." aria-label="Search notices"></li>
                     <li class="guest"><a href="#" id="navLogin">Log in</a></li>
                     <li class="guest"><a href="#" id="navRegister">Register</a></li>
                     <li class="user hidden"><span id="welcomeText"></span></li>
                     <li class="user hidden"><a href="#" id="logout">Log out</a></li>
                 </ul>
             </nav>
+
+            <nav aria-label="Main" class="main-nav">
+                <ul>
+                    <li><a href="#notices">Notices</a></li>
+                    <li><a href="#deadlines">Deadlines</a></li>
+                    <li><a href="#submit">Post a notice</a></li>
+                </ul>
+            </nav>
         </header>
 
         <div class="layout">
             <main id="notices">
-                <div class="notice-grid">
+                <div class="notice-grid" id="noticeGrid">
                     <article class="notice">
                         <h2>Library hours extended</h2>
                         <p class="meta">
@@ -47,8 +53,17 @@
                         </p>
                         <p>The library stays open until 9 PM during midterm week.</p>
                     </article>
+                    <article class="notice">
 
-                    <!-- add more <article class="notice"> here to see the grid fill up -->
+                        <h2>🏆 ROAD TO PALARONG PAMBANSA 2026 🏆</h2>
+                        <p class="meta">
+                            <time datetime="2026-10-12">10 April 2026</time> · <span class="tag">Academic</span>
+                        </p>
+                        <p>CONGRATULATIONS!!!<br>
+                            Sto. Tomas National High School proudly celebrates our first-ever Qualifier! <br>
+                            BEN JAYVEE COMEDES <br>Discus Thrower <br>
+                            "First Athlete from the school to qualify for the Palarong Pambansa!" </p>
+                    </article>
                 </div>
             </main>
 
@@ -78,7 +93,7 @@
 
                 <section id="submit">
                     <h2>Post a notice</h2>
-                    <form action="#" method="post" class="notice-form">
+                    <form id="noticeForm" class="notice-form">
                         <p class="full">
                             <label for="title">Title</label>
                             <input type="text" id="title" name="title" required maxlength="100">
