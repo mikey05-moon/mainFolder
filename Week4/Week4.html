@@ -2,48 +2,147 @@
 <html lang="en" data-theme="light">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sto. Tomas National High School</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Notices</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <button id="themeToggle" type="button" style="position: fixed; top: 1rem; right: 1rem; z-index: 10;" aria-label="Toggle theme">Dark</button>
+    <button id="themeToggle" type="button" aria-label="Toggle theme">Dark</button>
 
-  <section id="splash" class="screen">
-    <h1 class="logo">Sto. Tomas National High School</h1>
-    <div class="loader"></div>
-  </section>
+    <!-- 1. Splash -->
+    <section id="splash" class="screen">
+        <img src="sto.png" alt="Sto. Tomas National High School" class="logo">
+        <h1 class="logo">Sto. Tomas National High School</h1>
+        <div class="loader"></div>
+    </section>
 
-  <section id="register" class="screen hidden">
-    <form id="regForm" class="card">
-      <h2>Create account</h2>
-      <input name="name" placeholder="Name">
-      <input name="email" type="email" placeholder="Email">
-      <input name="password" type="password" placeholder="Password">
-      <input name="confirm" type="password" placeholder="Confirm password">
-      <button>Register</button>
-      <p id="regMsg" class="message"></p>
-      <a href="#" id="toLogin">I have an account</a>
-    </form>
-  </section>
+    <!-- 2. Home (Campus Notices page) -->
+    <section id="home" class="screen hidden">
+        <header class="site-header">
+            <img src="sto.png" alt="Sto. Tomas National High School" class="logo">
+            <h1>Sto. Tomas National High School</h1>
 
-  <section id="login" class="screen hidden">
-    <form id="logForm" class="card">
-      <h2>Log in</h2>
-      <input name="email" type="email" placeholder="Email">
-      <input name="password" type="password" placeholder="Password">
-      <button>Log in</button>
-      <p id="logMsg" class="message"></p>
-      <a href="#" id="toRegister">Create an account</a>
-    </form>
-  </section>
-  <section id="welcome" class="screen hidden">
-    <h2 id="welcomeText"></h2>
-    <button id="logout">Log out</button>
-  </section>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#notices">Notices</a></li>
+                    <li><a href="#deadlines">Deadlines</a></li>
+                    <li><a href="#submit">Post a notice</a></li>
+                    <li class="guest"><a href="#" id="navLogin">Log in</a></li>
+                    <li class="guest"><a href="#" id="navRegister">Register</a></li>
+                    <li class="user hidden"><span id="welcomeText"></span></li>
+                    <li class="user hidden"><a href="#" id="logout">Log out</a></li>
+                </ul>
+            </nav>
+        </header>
 
-  <script src="app.js"></script>
+        <div class="layout">
+            <main id="notices">
+                <div class="notice-grid">
+                    <article class="notice">
+                        <h2>Library hours extended</h2>
+                        <p class="meta">
+                            <time datetime="2026-10-12">12 October 2026</time> · <span class="tag">Academic</span>
+                        </p>
+                        <p>The library stays open until 9 PM during midterm week.</p>
+                    </article>
+
+                    <!-- add more <article class="notice"> here to see the grid fill up -->
+                </div>
+            </main>
+
+            <aside>
+                <section id="deadlines">
+                    <h2>Upcoming deadlines</h2>
+                    <table>
+                        <caption>Deadlines this month</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Activity</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Enrollment ends</td>
+                                <td>20 January</td>
+                            </tr>
+                            <tr>
+                                <td>Programming contest registration</td>
+                                <td>25 January</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="submit">
+                    <h2>Post a notice</h2>
+                    <form action="#" method="post" class="notice-form">
+                        <p class="full">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" name="title" required maxlength="100">
+                        </p>
+                        <p>
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="academic">Academic</option>
+                                <option value="event">Event</option>
+                                <option value="general">General</option>
+                            </select>
+                        </p>
+                        <p>
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date">
+                        </p>
+                        <p class="full">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                        </p>
+                        <p class="full">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" name="email" required>
+                        </p>
+                        <button type="submit" class="full">Post notice</button>
+                    </form>
+                </section>
+            </aside>
+        </div>
+
+        <footer>
+            <p>Sto. Tomas National High School</p>
+        </footer>
+    </section>
+
+    <!-- 3. Register -->
+    <section id="register" class="screen hidden">
+        <form id="regForm" class="card">
+            <h2>Create account</h2>
+            <input name="name" placeholder="Name">
+            <input name="email" type="email" placeholder="Email">
+            <input name="password" type="password" placeholder="Password">
+            <input name="confirm" type="password" placeholder="Confirm password">
+            <button>Register</button>
+            <p id="regMsg" class="message"></p>
+            <a href="#" id="toLogin">I have an account</a>
+            <a href="#" class="back">Back to notices</a>
+        </form>
+    </section>
+
+    <!-- 4. Log in -->
+    <section id="login" class="screen hidden">
+        <form id="logForm" class="card">
+            <h2>Log in</h2>
+            <input name="email" type="email" placeholder="Email">
+            <input name="password" type="password" placeholder="Password">
+            <button>Log in</button>
+            <p id="logMsg" class="message"></p>
+            <a href="#" id="toRegister">Create an account</a>
+            <a href="#" class="back">Back to notices</a>
+        </form>
+    </section>
+
+    <script src="log.js"></script>
 </body>
+
 </html>
