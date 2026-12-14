@@ -1,147 +1,186 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Campus Notices</title>
-    <link rel="icon" type="image/png" href="sto.png">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sto. Tomas NHS | Campus Notices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="sto.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
+<body id="top">
+  <div id="splash" aria-hidden="true">
+    <img class="splash-logo" src="sto.png" alt="" width="132" height="132">
+    <p class="splash-welcome">Welcome to</p>
+    <p class="splash-title">Sto. Tomas National High School</p>
+    <p class="splash-sub">Campus Notices</p>
+    <div class="splash-bar"></div>
+  </div>
+  <header>
+    <div class="brand">
+      <img src="sto.png" alt="Sto. Tomas National High School logo" width="52" height="52">
+      <h1>Sto. Tomas National High School <span class="sub">Patac, Sto. Tomas, La Union</span></h1>
+    </div>
+    <div class="actions">
+      <button type="button" id="theme-toggle" class="btn-ghost theme-btn" aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button type="button" class="btn-ghost guest" id="nav-login">Log in</button>
+      <button type="button" class="btn-gold guest" id="nav-register">Register</button>
+      <span id="user-name" class="user-name" hidden></span>
+      <button type="button" class="btn-gold" id="logout" hidden>Log out</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#post">Post</a></li>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<body>
-    <button id="themeToggle" type="button" aria-label="Toggle theme">Dark</button>
-
-    <section id="splash" class="screen">
-        <img src="sto.png" alt="Sto. Tomas National High School" class="logo">
-        <h1 class="splash-title">Sto. Tomas National High School</h1>
-        <div class="loader"></div>
+  <main>
+    <section class="welcome">
+      <h2>Welcome to Sto. Tomas National High School</h2>
+      <h3>Your Pathway to Success</h3>
+      <p>Your source of school notices, deadlines and updates.</p>
     </section>
 
-    <section id="home" class="screen hidden">
-        <header class="site-header">
-            <img src="sto.png" alt="Sto. Tomas National High School" class="logo">
-            <div class="school-name">
-                <h1>Sto. Tomas National High School</h1>
-                <p class="address">Patac Sto. Tomas La Union</p>
-            </div>
-            
+    <section id="post">
+      <h2>Post a notice</h2>
+      <form class="post-form" id="noticeForm">
+        <label class="wide" for="title">Title
+          <input id="title" name="title" type="text" maxlength="100" required>
+        </label>
+        <label for="category">Category
+          <select id="category" name="category">
+            <option value="academic">Academic</option>
+            <option value="event">Event</option>
+            <option value="general">General</option>
+          </select>
+        </label>
+        <label for="date">Date
+          <input id="date" name="date" type="date">
+        </label>
+        <label class="wide" for="message">Message
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </label>
+        <label class="wide" for="email">Your email
+          <input id="email" name="email" type="email" required>
+        </label>
+        <button type="submit">Post notice</button>
+      </form>
+      </section>
 
-            <nav aria-label="Account" class="account-nav">
-                <ul>
-                    <li><input type="search" id="search" placeholder="Search.." aria-label="Search notices"></li>
-                    <li class="guest"><a href="#" id="navLogin">Log in</a></li>
-                    <li class="guest"><a href="#" id="navRegister">Register</a></li>
-                    <li class="user hidden"><span id="welcomeText"></span></li>
-                    <li class="user hidden"><a href="#" id="logout">Log out</a></li>
-                </ul>
-            </nav>
+    <section id="notices">
+      <h2>Latest notices</h2>
+      <label class="search-box" for="search">
+        <span>Search notices</span>
+        <input id="search" type="search" placeholder="Search by title, category or text">
+      </label>
+      <div class="notices" id="noticeGrid"></div>
+    </section>
 
-            <nav aria-label="Main" class="main-nav">
-                <ul>
-                    <li><a href="#notices">Notices</a></li>
-                    <li><a href="#deadlines">Deadlines</a></li>
-                    <li><a href="#submit">Post a notice</a></li>
-                </ul>
-            </nav>
-        </header>
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery-form">
+        <label for="g-files">Add photos
+          <input id="g-files" type="file" accept="image/*" multiple>
+        </label>
+        <button type="button" id="g-clear" class="btn-plain" hidden>Remove all photos</button>
+      </div>
+      <p class="gallery-msg sample-note" role="status"></p>
+      <div class="gallery" id="gallery-grid"></div>
+      <p class="gallery-empty" id="gallery-empty">No photos yet. Choose pictures above to fill the gallery.</p>
+      </section>
+  </main>
 
-        <div class="layout">
-            <main id="notices">
-                <div class="notice-grid" id="noticeGrid"></div>
-            </main>
+  <aside id="deadlines">
+    <h2>Upcoming deadlines</h2>
+    <table>
+      <thead><tr><th scope="col">Activity</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+        <tr><td>Enrollment ends</td><td>20 January</td></tr>
+        <tr><td>Programming contest registration</td><td>25 January</td></tr>
+      </tbody>
+    </table>
+  </aside>
 
-            <aside>
-                <section id="deadlines">
-                    <h2>Upcoming deadlines</h2>
-                    <table>
-                        <caption>Deadlines this month</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Activity</th>
-                                <th scope="col">Date</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Enrollment ends</td>
-                                <td>20 January</td>
-                            </tr>
-                            <tr>
-                                <td>Programming contest registration</td>
-                                <td>25 January</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
+  <footer id="contact">
+    <p>Sto. Tomas National High School</p>
+    <p>Patac, Sto. Tomas, La Union</p>
+  </footer>
 
-            </aside>
+  <dialog id="auth" aria-labelledby="auth-title" data-mode="login">
+    <div class="auth-art" aria-hidden="true">
+      <div class="auth-rays"></div>
+      <img src="sto.png" alt="" width="96" height="96">
+      <p class="auth-art-title">Campus Notices</p>
+      <p class="auth-art-text">Notices, deadlines and updates from your school, in one place.</p>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-top">
+        <div class="auth-tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" data-mode="login" aria-selected="true">Log in</button>
+          <button type="button" role="tab" data-mode="signup" aria-selected="false" tabindex="-1">Register</button>
+          <span class="auth-pill" aria-hidden="true"></span>
         </div>
-
-        <section id="submit">
-            <h2>Post a notice</h2>
-            <form id="noticeForm" class="notice-form">
-                <p class="full">
-                    <label for="title">Title</label>
-                    <input type="text" id="title" name="title" required maxlength="100">
-                </p>
-                <p>
-                    <label for="category">Category</label>
-                    <select id="category" name="category">
-                        <option value="academic">Academic</option>
-                        <option value="event">Event</option>
-                        <option value="general">General</option>
-                    </select>
-                </p>
-                <p>
-                    <label for="date">Date</label>
-                    <input type="date" id="date" name="date">
-                </p>
-                <p class="full">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="4" required></textarea>
-                </p>
-                <p class="full">
-                    <label for="email">Your email</label>
-                    <input type="email" id="email" name="email" required>
-                </p>
-                <button type="submit" class="full">Post notice</button>
-            </form>
-        </section>
-
-        <footer>
-            <p>Sto. Tomas National High School</p>
-        </footer>
-    </section>
-
-    <section id="register" class="screen hidden">
-        <form id="regForm" class="card">
-            <h2>Create account</h2>
-            <input name="name" placeholder="Name">
-            <input name="email" type="email" placeholder="Email">
-            <input name="password" type="password" placeholder="Password">
-            <input name="confirm" type="password" placeholder="Confirm password">
-            <button>Register</button>
-            <p id="regMsg" class="message"></p>
-            <a href="#" id="toLogin">I have an account</a>
-            <a href="#" class="back">Back to notices</a>
+        <button type="button" id="auth-theme" class="auth-theme" aria-pressed="false" aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" id="auth-close" class="auth-close" aria-label="Close"></button>
+      </div>
+      <form class="auth-form" method="dialog" novalidate>
+        <h2 id="auth-title">Welcome back</h2>
+        <p class="auth-intro">Log in to your Campus Notices account.</p>
+        <div class="signup-only" inert>
+          <div class="inner">
+            <div class="fld">
+              <label for="a-name">Full name</label>
+              <span class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg><input id="a-name" name="name" type="text" autocomplete="name" placeholder="Juan Dela Cruz"></span>
+            </div>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="a-email">Email</label>
+          <span class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="a-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required autofocus></span>
+        </div>
+        <div class="fld">
+          <label for="a-pass">Password</label>
+          <span class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="a-pass" name="password" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required>
+            <button type="button" class="eye" id="a-eye" aria-label="Show password" aria-pressed="false">
+              <svg class="ico eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="ico eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.5 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button></span>
+        </div>
+        <div class="signup-only" inert>
+          <div class="inner">
+            <div class="strength" data-level="">
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="strength-text">Use at least 6 characters</span>
+            </div>
+          </div>
+        </div>
+        <p class="auth-msg" role="status"></p>
+        <button type="submit" id="auth-submit" class="auth-submit">Log in</button>
         </form>
-    </section>
+      <div class="auth-success" hidden role="status">
+        <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+        <p class="auth-success-title"></p>
+        <p class="auth-success-sub">Opening the portal</p>
+      </div>
+    </div>
+  </dialog>
 
-    <section id="login" class="screen hidden">
-        <form id="logForm" class="card">
-            <h2>Log in</h2>
-            <input name="email" type="email" placeholder="Email">
-            <input name="password" type="password" placeholder="Password">
-            <button>Log in</button>
-            <p id="logMsg" class="message"></p>
-            <a href="#" id="toRegister">Create an account</a>
-            <a href="#" class="back">Back to notices</a>
-        </form>
-    </section>
+  <dialog id="lightbox" aria-label="Photo viewer">
+    <img src="" alt="">
+    <p class="lightbox-cap"></p>
+    <button type="button" id="lightbox-close" class="btn-plain">Close</button>
+  </dialog>
 
-    <script src="log.js"></script>
-    <script type="module" src="main.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
-
 </html>
