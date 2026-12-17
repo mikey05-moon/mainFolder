@@ -4,8 +4,7 @@ const list = document.querySelector("#noticeGrid");
 const search = document.querySelector("#search");
 const noticeForm = document.querySelector("#noticeForm");
 
-/* Notices: render, See more, search, and Post a notice */
-const CLS = { Academic: "academic", Event: "events", General: "general" };   // category -> card color class
+const CLS = { Academic: "academic", Event: "events", General: "general" };  
 
 const formatDate = (iso) =>
   new Date(`${iso}T00:00`).toLocaleDateString("en-GB", {
@@ -23,7 +22,7 @@ const makeBlock = (block) => {
     return ul;
   }
 
-  const el = document.createElement(block.type === "h3" ? "h4" : "p");   // h3 is the notice title, so inner headings are h4
+  const el = document.createElement(block.type === "h3" ? "h4" : "p");  
   const target = block.bold ? el.appendChild(document.createElement("strong")) : el;
   block.text.split("\n").forEach((line, i) => {
     if (i > 0) target.appendChild(document.createElement("br"));
@@ -81,7 +80,7 @@ const makeNotice = (n) => {
 };
 
 function render(items) {
-  list.innerHTML = "";               // clear the old list first
+  list.innerHTML = ""; 
   if (items.length === 0) {
     const p = document.createElement("p");
     p.className = "empty";
@@ -105,13 +104,13 @@ search.addEventListener("input", () => {
 });
 
 noticeForm?.addEventListener("submit", (e) => {
-  e.preventDefault();                // without this the page reloads and the splash replays
+  e.preventDefault();              
   const f = noticeForm.elements;
 
   notices.unshift({
     id: Date.now(),
     title: f.title.value.trim(),
-    date: f.date.value || new Date().toLocaleDateString("en-CA"),   // YYYY-MM-DD, local time
+    date: f.date.value || new Date().toLocaleDateString("en-CA"),  
     category: f.category.selectedOptions[0].text,
     body: [{ type: "p", text: f.message.value.trim() }],
   });
@@ -123,20 +122,17 @@ noticeForm?.addEventListener("submit", (e) => {
   document.querySelector("#notices").scrollIntoView({ behavior: "smooth" });
 });
 
-/* Splash screen: shows for 3 seconds every time the page is opened, then the site is shown */
 const splash = document.querySelector("#splash");
 let splashStarted = false;
 function runSplash() {
   if (splashStarted) return;
   splashStarted = true;
-  splash.classList.add("run");                              // start the animation
-  setTimeout(() => splash.classList.add("hide"), 3000);     // after 3 seconds: fade out
+  splash.classList.add("run");
+  setTimeout(() => splash.classList.add("hide"), 3000);
 }
 if (document.readyState === "complete") runSplash();
 else { window.addEventListener("load", runSplash); setTimeout(runSplash, 3500); }
 
-/* Theme toggle (light / dark). The header button and the log in dialog button share one theme.
-   The visitor's choice is remembered in this browser; the first visit opens in light mode. */
 const root = document.documentElement;
 const themeBtns = document.querySelectorAll("#theme-toggle, #auth-theme");
 const THEME_KEY = "stnhs-theme";
@@ -156,8 +152,6 @@ try { savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"
 setTheme(savedTheme);
 themeBtns.forEach((b) => b.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
 
-/* Log in / Register: opened from the Log in and Register links in the menu.
-   Demo only: accounts are kept in this browser (localStorage) until the API is ready. */
 const dialog = document.querySelector("#auth");
 const form = dialog.querySelector("form");
 const panel = dialog.querySelector(".auth-panel");
@@ -235,7 +229,7 @@ function updateHeader() {
   const acc = signedInAccount();
   userName.hidden = logoutBtn.hidden = !acc;
   userName.textContent = acc ? acc.name : "";
-  guestItems.forEach((li) => { li.hidden = !!acc; });   // Log in and Register show only when nobody is logged in
+  guestItems.forEach((li) => { li.hidden = !!acc; });
 }
 
 function openAuth(next) {
@@ -250,7 +244,7 @@ function fail(text) {
   msg.textContent = text;
   msg.classList.add("error");
   panel.classList.remove("shake");
-  void panel.offsetWidth;            // restart the shake animation
+  void panel.offsetWidth;
   panel.classList.add("shake");
 }
 
@@ -288,7 +282,6 @@ eye.addEventListener("click", () => {
 });
 passInput.addEventListener("input", updateStrength);
 
-/* The rays on the brand panel lean toward the mouse */
 if (!reduceMotion) {
   dialog.addEventListener("pointermove", (e) => {
     const r = dialog.getBoundingClientRect();
@@ -301,7 +294,7 @@ if (!reduceMotion) {
 document.querySelector("#nav-login").addEventListener("click", (e) => { e.preventDefault(); openAuth("login"); });
 document.querySelector("#nav-register").addEventListener("click", (e) => { e.preventDefault(); openAuth("signup"); });
 dialog.querySelector("#auth-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (e) => { if (e.target === dialog && !busy) dialog.close(); });   // click outside to close
+dialog.addEventListener("click", (e) => { if (e.target === dialog && !busy) dialog.close(); });
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -338,7 +331,6 @@ logoutBtn.addEventListener("click", () => {
 
 updateHeader();
 
-/* Gallery: choose pictures, shrink them, save in this browser (localStorage) */
 const gGrid = document.querySelector("#gallery-grid");
 const gInput = document.querySelector("#g-files");
 const gMsg = document.querySelector(".gallery-msg");

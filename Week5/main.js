@@ -4,8 +4,7 @@ const list = document.querySelector("#noticeGrid");
 const search = document.querySelector("#search");
 const noticeForm = document.querySelector("#noticeForm");
 
-/* Notices: render, See more, search, and Post a notice */
-const CLS = { Academic: "academic", Event: "events", General: "general" };   // category -> card color class
+const CLS = { Academic: "academic", Event: "events", General: "general" };
 
 const formatDate = (iso) =>
   new Date(`${iso}T00:00`).toLocaleDateString("en-GB", {
@@ -23,7 +22,7 @@ const makeBlock = (block) => {
     return ul;
   }
 
-  const el = document.createElement(block.type === "h3" ? "h4" : "p");   // h3 is the notice title, so inner headings are h4
+  const el = document.createElement(block.type === "h3" ? "h4" : "p");  
   const target = block.bold ? el.appendChild(document.createElement("strong")) : el;
   block.text.split("\n").forEach((line, i) => {
     if (i > 0) target.appendChild(document.createElement("br"));
