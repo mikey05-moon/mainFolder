@@ -1505,3 +1505,32 @@ dialog#auth .auth-close {
 dialog#auth .auth-close:hover {
     background: var(--border);
 }
+
+/* NEW - Week 5: posts fetched from the API */
+.posts-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.posts-tools .search-box {
+    flex: 1 1 260px;
+    margin-bottom: 0;
+}
+
+.posts-status {
+    min-height: 1.4em;
+    margin: 0 0 12px;
+    color: var(--muted);
+}
+
+.posts-status.error {
+    font-weight: 700;
+    color: #b3260f;
+}
+
+:root[data-theme="dark"] .posts-status.error {
+    color: #ffa08c;
+}

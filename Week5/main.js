@@ -418,3 +418,63 @@ gClear.addEventListener("click", () => {
 lightbox.querySelector("#lightbox-close").addEventListener("click", () => lightbox.close());
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 gRender();
+
+/* NEW - Week 5: fetch posts from a public API, with loading and error messages */
+const POSTS_URL = "https://jsonplaceholder.typicode.com/posts";
+const postsStatus = document.querySelector("#posts-status");
+const postsGrid = document.querySelector("#posts-grid");
+const postsSearch = document.querySelector("#posts-search");
+const postsReload = document.querySelector("#posts-reload");
+let allPosts = [];
+
+function renderPosts(posts) {
+  postsGrid.innerHTML = "";
+  if (posts.length === 0) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "No posts found.";
+    postsGrid.appendChild(p);
+    return;
+  }
+  posts.slice(0, 10).forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "notice general";
+    const h3 = document.createElement("h3");
+    h3.textContent = p.title;
+    const body = document.createElement("p");
+    body.textContent = p.body;
+    const small = document.createElement("small");
+    small.textContent = `Post #${p.id}`;
+    card.append(h3, body, small);
+    postsGrid.appendChild(card);
+  });
+}
+
+async function loadPosts() {
+  postsStatus.classList.remove("error");
+  postsStatus.textContent = "Loading...";
+  postsReload.disabled = true;
+  try {
+    const res = await fetch(POSTS_URL);
+    if (!res.ok) throw new Error(`Server answered ${res.status}`);
+    allPosts = await res.json();
+    postsStatus.textContent = "";
+    renderPosts(allPosts);
+    console.log(allPosts.length);   // should print 100
+  } catch (err) {
+    postsGrid.innerHTML = "";
+    postsStatus.classList.add("error");
+    postsStatus.textContent = "Sorry, the posts could not be loaded. Please try again.";
+    console.error(err);
+  } finally {
+    postsReload.disabled = false;
+  }
+}
+
+postsSearch.addEventListener("input", () => {
+  const text = postsSearch.value.trim().toLowerCase();
+  renderPosts(allPosts.filter((p) => p.title.toLowerCase().includes(text)));
+});
+postsReload.addEventListener("click", loadPosts);
+
+loadPosts();
