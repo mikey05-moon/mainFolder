@@ -24,7 +24,7 @@ export const notices = [
     id: 1,
     title: "🏆 ROAD TO PALARONG PAMBANSA 2026 🏆",
     date: "2026-04-10",
-    category: "Academic",
+    category: "Event",
     body: [
       {
         type: "p",
@@ -41,7 +41,7 @@ export const notices = [
     id: 2,
     title: "📢 UPDATED POST ‼️‼️‼️",
     date: "2026-04-10",
-    category: "Academic",
+    category: "General",
     preview: 3,
     body: [
       { type: "p", text: "To All Grade 7 - STE Applicants", bold: true },

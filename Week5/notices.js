@@ -1,5 +1,35 @@
 export const notices = [
   {
+    id: 5,
+    title: "1st Grand Alumni Homecoming",
+    date: "2025-12-19",
+    category: "Event",
+    pinned: true,
+    preview: 2,
+    body: [
+      { type: "p", bold: true, text: "You're Invited!\nForged Through Time, Empowered to Shine: STNHS Two Decades of Excellence" },
+      { type: "p", text: "All alumni are welcome, no exceptions! Let's reunite and celebrate together!" },
+      {
+        type: "ul",
+        items: [
+          "Date: December 28, 2025 (Sunday)",
+          "Time: 8:00 A.M. onwards (or contact your designated batch coordinator)",
+          "Venue: STNHS Covered Court",
+          "Attire: Comfortable attire",
+        ],
+      },
+      { type: "h3", text: "Guest of Honor & Speaker" },
+      { type: "p", text: "Engr. Severino C. Carbonell\nMunicipal Mayor\nSanto Tomas, La Union" },
+      {
+        type: "links",
+        items: [
+          { text: "#STNHSGrandAlumniHomecoming", href: "https://www.facebook.com/hashtag/stnhsgrandalumnihomecoming" },
+          { text: "#TwoDecadesOfExcellence", href: "https://www.facebook.com/hashtag/twodecadesofexcellence" },
+        ],
+      },
+    ],
+  },
+  {
     id: 4,
     title: "STNHS COLOR FUN RUN 2026",
     date: "2026-02-12",
@@ -24,7 +54,7 @@ export const notices = [
     id: 1,
     title: "🏆 ROAD TO PALARONG PAMBANSA 2026 🏆",
     date: "2026-04-10",
-    category: "Academic",
+    category: "Event",
     body: [
       {
         type: "p",
@@ -41,7 +71,7 @@ export const notices = [
     id: 2,
     title: "📢 UPDATED POST ‼️‼️‼️",
     date: "2026-04-10",
-    category: "Academic",
+    category: "General",
     preview: 3,
     body: [
       { type: "p", text: "To All Grade 7 - STE Applicants", bold: true },
