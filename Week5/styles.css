@@ -1517,3 +1517,7 @@ dialog#auth .auth-close:hover {
 :root[data-theme="dark"] .posts-status.error {
     color: #ffa08c;
 }
+
+#postForm {
+    margin-bottom: 20px;
+}

@@ -87,6 +87,15 @@
 
     <section id="community">
       <h2>Community posts</h2>
+      <form class="post-form" id="postForm">
+        <label class="wide" for="p-title">Title
+          <input id="p-title" name="title" type="text" maxlength="100" required>
+        </label>
+        <label class="wide" for="p-body">Message
+          <textarea id="p-body" name="body" rows="3" required></textarea>
+        </label>
+        <button type="submit">Add post</button>
+      </form>
       <div class="posts-tools">
         <label class="search-box" for="posts-search">
           <span>Search posts</span>
