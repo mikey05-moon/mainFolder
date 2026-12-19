@@ -4,7 +4,7 @@ const list = document.querySelector("#noticeGrid");
 const search = document.querySelector("#search");
 const noticeForm = document.querySelector("#noticeForm");
 
-const CLS = { Academic: "academic", Event: "events", General: "general" };  
+const CLS = { Academic: "academic", Event: "events", General: "general" };
 
 const formatDate = (iso) =>
   new Date(`${iso}T00:00`).toLocaleDateString("en-GB", {
@@ -22,9 +22,23 @@ const makeBlock = (block) => {
     return ul;
   }
 
-  const el = document.createElement(block.type === "h3" ? "h4" : "p");  
+  if (block.type === "links") {
+    const p = document.createElement("p");
+    block.items.forEach((item, i) => {
+      if (i > 0) p.append(" ");
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.textContent = item.text;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      p.appendChild(a);
+    });
+    return p;
+  }
+
+  const el = document.createElement(block.type === "h3" ? "h4" : "p");
   const target = block.bold ? el.appendChild(document.createElement("strong")) : el;
-  block.text.split("\n").forEach((line, i) => {
+  (block.text ?? "").split("\n").forEach((line, i) => {
     if (i > 0) target.appendChild(document.createElement("br"));
     target.append(line);
   });
@@ -80,7 +94,7 @@ const makeNotice = (n) => {
 };
 
 function render(items) {
-  list.innerHTML = ""; 
+  list.innerHTML = "";
   if (items.length === 0) {
     const p = document.createElement("p");
     p.className = "empty";
@@ -93,8 +107,11 @@ function render(items) {
 
 render(notices);
 
+const blockText = (b) =>
+  b.text ?? (b.items ?? []).map((i) => (typeof i === "string" ? i : i.text)).join(" ");
+
 const textOf = (n) =>
-  [n.title, n.category, ...n.body.map((b) => b.text ?? b.items.join(" "))]
+  [n.title, n.category, ...n.body.map(blockText)]
     .join(" ")
     .toLowerCase();
 
@@ -104,13 +121,13 @@ search.addEventListener("input", () => {
 });
 
 noticeForm?.addEventListener("submit", (e) => {
-  e.preventDefault();              
+  e.preventDefault();
   const f = noticeForm.elements;
 
   notices.unshift({
     id: Date.now(),
     title: f.title.value.trim(),
-    date: f.date.value || new Date().toLocaleDateString("en-CA"),  
+    date: f.date.value || new Date().toLocaleDateString("en-CA"),
     category: f.category.selectedOptions[0].text,
     body: [{ type: "p", text: f.message.value.trim() }],
   });
@@ -173,8 +190,8 @@ const AKEY = "stnhs-accounts";
 const SKEY = "stnhs-session";
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TEXT = {
-  login:  { title: "Welcome back",        intro: "Log in to your Campus Notices account.",            submit: "Log in" },
-  signup: { title: "Create your account", intro: "Register once to use Campus Notices.",               submit: "Create account" },
+  login:  { title: "Welcome back",        intro: "Log in to your Campus Notices account.", submit: "Log in" },
+  signup: { title: "Create your account", intro: "Register once to use Campus Notices.",   submit: "Create account" },
 };
 let mode = "login";
 let busy = false;
@@ -217,7 +234,7 @@ function setMode(next) {
   dialog.querySelector("#auth-title").textContent = TEXT[mode].title;
   dialog.querySelector(".auth-intro").textContent = TEXT[mode].intro;
   dialog.querySelector("#auth-submit").textContent = TEXT[mode].submit;
-  signupOnly.forEach((el) => { el.inert = !signup; });   // hidden parts cannot be tabbed to
+  signupOnly.forEach((el) => { el.inert = !signup; });
   nameInput.required = signup;
   passInput.autocomplete = signup ? "new-password" : "current-password";
   hidePassword();
@@ -412,7 +429,6 @@ lightbox.querySelector("#lightbox-close").addEventListener("click", () => lightb
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 gRender();
 
-/* NEW - Week 5: fetch posts from a public API, with loading and error messages */
 const POSTS_URL = "https://jsonplaceholder.typicode.com/posts";
 const postsStatus = document.querySelector("#posts-status");
 const postsGrid = document.querySelector("#posts-grid");
@@ -453,7 +469,6 @@ async function loadPosts() {
     allPosts = await res.json();
     postsStatus.textContent = "";
     renderPosts(allPosts);
-    console.log(allPosts.length);   // should print 100
   } catch (err) {
     postsGrid.innerHTML = "";
     postsStatus.classList.add("error");
